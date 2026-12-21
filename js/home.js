@@ -5,10 +5,13 @@ function initSlider() {
   const dots = document.getElementById('homeSliderDots');
   if (!track) return;
   track.innerHTML = HERO_SLIDES.map(s => `
-    <div class="slide"><a href="${s.link}"><picture>
+    <div class="slide"><a href="${s.link}">${s.video ? `
+      <video class="hero-slide-video" autoplay muted loop playsinline preload="metadata" aria-label="Vidéo de présentation Aswekk Distribution">
+        <source src="${s.video}" type="video/mp4">
+      </video>` : `<picture>
       <source media="(max-width:767px)" srcset="${s.mobile}">
       <img src="${s.img}" alt="slide">
-    </picture></a></div>`).join('');
+    </picture>`}</a></div>`).join('');
   dots.innerHTML = HERO_SLIDES.map((_, i) => `<button data-dot="${i}" class="${i === 0 ? 'active' : ''}"></button>`).join('');
   let idx = 0;
   const go = (n) => {
@@ -19,10 +22,13 @@ function initSlider() {
   document.querySelector('.swiper-prev').addEventListener('click', () => go(idx - 1));
   document.querySelector('.swiper-next').addEventListener('click', () => go(idx + 1));
   dots.querySelectorAll('button').forEach(b => b.addEventListener('click', () => go(parseInt(b.dataset.dot, 10))));
-  let auto = setInterval(() => go(idx + 1), 6000);
+  let auto = null;
+  const startAuto = () => { auto = setInterval(() => go(idx + 1), 6000); };
+  const stopAuto = () => { if (auto) { clearInterval(auto); auto = null; } };
+  if (HERO_SLIDES.length > 1) startAuto();
   const slider = document.getElementById('homeSlider');
-  slider.addEventListener('mouseenter', () => clearInterval(auto));
-  slider.addEventListener('mouseleave', () => { auto = setInterval(() => go(idx + 1), 6000); });
+  slider.addEventListener('mouseenter', stopAuto);
+  slider.addEventListener('mouseleave', () => { if (HERO_SLIDES.length > 1) startAuto(); });
 }
 
 function bsCardHTML(p) {

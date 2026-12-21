@@ -10,12 +10,17 @@
 .swiper-track .slide { min-width: 100%; overflow: hidden; }
 .swiper-track .slide a { display: block; }
 .swiper-track .slide picture { display: block; height: 100%; }
-.swiper-track .slide img {
+.swiper-track .slide img,
+.swiper-track .slide .hero-slide-video {
   width: 100%; height: auto; max-height: 620px; object-fit: cover; object-position: center;
+  display: block;
+}
+.swiper-track .slide img {
   animation: kenburns 9s ease-in-out infinite alternate;
 }
 @media (max-width: 767px) {
-  .swiper-track .slide img { max-height: 300px; }
+  .swiper-track .slide img,
+  .swiper-track .slide .hero-slide-video { max-height: 300px; }
 }
 @keyframes kenburns { from { transform: scale(1); } to { transform: scale(1.07); } }
 .swiper-nav {
