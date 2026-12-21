@@ -552,7 +552,7 @@ const HOMEPAGE_SECTIONS = [
 ];
 
 const HERO_SLIDES = [
-  { video: 'public/videos/aswekkk.mp4',
+  { video: 'media/aswekkk.mp4',
     img: 'images/00.webp',
     mobile: 'images/00-mobile.webp',
     link: 'product.html?p=aswek-resine-epoxy-3d' }
