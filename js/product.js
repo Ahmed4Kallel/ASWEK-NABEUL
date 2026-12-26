@@ -16,6 +16,10 @@ function loadProductContent() {
       if (json && json.products && product) {
         productContent = json.products[product.slug] || null;
       }
+      if (product && typeof window !== 'undefined' && window.ASWEK_ADMIN_CONTENT) {
+        const adminContent = window.ASWEK_ADMIN_CONTENT[product.slug];
+        if (adminContent) productContent = Object.assign({}, productContent || {}, adminContent);
+      }
       return productContent;
     })
     .then(() => (typeof window.ASWEKOverrides !== 'undefined' && window.ASWEKOverrides.ready)

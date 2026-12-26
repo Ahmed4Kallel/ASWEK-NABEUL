@@ -17,6 +17,8 @@ secrets.json
 *credentials*.json
 *secrets*.json
 data/admin/admin-password.txt
+data/admin/credentials.json
+data/admin/admin-credentials.txt
 
 # Logs and temporary files
 *.log

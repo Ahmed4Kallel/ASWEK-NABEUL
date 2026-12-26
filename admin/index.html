@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Administration | ASWEK</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="/admin/assets/admin.css">
+</head>
+<body>
+  <!-- Connexion -->
+  <section id="loginView" class="login-page">
+    <div class="login-card">
+      <div class="brand-lockup">
+        <div class="brand-mark">A</div>
+        <div>
+          <div class="brand-name">ASWEK</div>
+          <div class="brand-sub">Espace administration</div>
+        </div>
+      </div>
+      <h1 class="login-title">Connexion administrateur</h1>
+      <p class="login-desc">Accédez à la gestion des articles du site ASWEK-NABEUL.</p>
+      <form id="loginForm" autocomplete="on" novalidate>
+        <label class="field">
+          <span>Adresse e-mail</span>
+          <input type="email" id="loginEmail" name="email" required autocomplete="username" placeholder="admin@aswek.net">
+        </label>
+        <label class="field">
+          <span>Mot de passe</span>
+          <span class="input-wrap">
+            <input type="password" id="loginPassword" name="password" required autocomplete="current-password" placeholder="Votre mot de passe">
+            <button type="button" id="togglePassword" class="eye-btn" aria-label="Afficher le mot de passe" title="Afficher / masquer">
+              <svg id="eyeOpen" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+              <svg id="eyeClosed" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" hidden><path d="M3 3l18 18"/><path d="M10.6 5.2A10.9 10.9 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.1"/><path d="M6.6 6.6A17 17 0 0 0 2 12s3.5 7 10 7a10.7 10.7 0 0 0 4.4-.9"/></svg>
+            </button>
+          </span>
+        </label>
+        <div id="loginError" class="form-error" role="alert" hidden></div>
+        <button type="submit" id="loginSubmit" class="btn btn-primary btn-block">Se connecter</button>
+      </form>
+      <p class="login-foot">Accès privé réservé à l'administration.</p>
+    </div>
+  </section>
+
+  <!-- Tableau de bord -->
+  <div id="appView" class="app-shell" hidden>
+    <button id="menuToggle" class="menu-toggle" type="button" aria-label="Ouvrir le menu">☰</button>
+    <div id="sidebarBackdrop" class="sidebar-backdrop" hidden></div>
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-mark">A</div>
+        <div>
+          <div class="brand-name">ASWEK</div>
+          <div class="brand-sub">Administration</div>
+        </div>
+      </div>
+      <nav class="sidebar-nav" aria-label="Navigation administration">
+        <button type="button" class="nav-item active" data-view="dashboard">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span>Dashboard</span>
+        </button>
+        <button type="button" class="nav-item" data-view="articles">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+          <span>Gestion des articles</span>
+        </button>
+        <button type="button" class="nav-item" data-view="new">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+          <span>Ajouter un article</span>
+        </button>
+      </nav>
+      <div class="sidebar-footer">
+        <button type="button" id="logoutBtn" class="nav-item logout">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg>
+          <span>Déconnexion</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <div class="topbar-eyebrow">ASWEK-NABEUL</div>
+          <h1 id="topbarTitle" class="topbar-title">Tableau de bord</h1>
+        </div>
+        <div class="topbar-right">
+          <a href="/" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">Voir le site ↗</a>
+          <span class="admin-pill">Administrateur</span>
+        </div>
+      </header>
+
+      <div class="content">
+        <!-- Dashboard -->
+        <section id="viewDashboard" class="view">
+          <div class="welcome-banner">
+            <div>
+              <h2>Bonjour, bienvenue dans votre espace</h2>
+              <p>Gérez les articles du catalogue ASWEK : publications, modifications et brouillons sont synchronisés avec le site public.</p>
+            </div>
+            <button type="button" class="btn btn-primary" data-go="new">+ Nouvel article</button>
+          </div>
+          <div class="stats-grid">
+            <div class="stat-card"><div class="stat-label">Total des articles</div><div class="stat-value" id="statTotal">0</div><div class="stat-hint">Catalogue complet</div></div>
+            <div class="stat-card"><div class="stat-label">Publiés</div><div class="stat-value green" id="statPublished">0</div><div class="stat-hint">Visibles sur le site</div></div>
+            <div class="stat-card"><div class="stat-label">Brouillons</div><div class="stat-value amber" id="statDraft">0</div><div class="stat-hint">Non publiés</div></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h3>Articles récents</h3><button type="button" class="link-btn" data-go="articles">Tout voir →</button></div>
+            <div id="recentList" class="recent-list"></div>
+          </div>
+        </section>
+
+        <!-- Gestion des articles -->
+        <section id="viewArticles" class="view" hidden>
+          <div class="panel">
+            <div class="panel-head wrap">
+              <div><h3>Gestion des articles</h3><p class="panel-sub" id="articlesCount">0 article(s)</p></div>
+              <div class="toolbar">
+                <input type="search" id="searchInput" class="search-input" placeholder="Rechercher par titre…" autocomplete="off">
+                <button type="button" class="btn btn-primary" data-go="new">+ Ajouter</button>
+              </div>
+            </div>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead><tr><th>Image</th><th>Titre</th><th>Catégorie</th><th>Date</th><th>Statut</th><th class="actions-col">Actions</th></tr></thead>
+                <tbody id="articlesBody"></tbody>
+              </table>
+            </div>
+            <div id="articlesEmpty" class="empty-state" hidden>Aucun article ne correspond à votre recherche.</div>
+          </div>
+        </section>
+
+        <!-- Formulaire ajout / édition -->
+        <section id="viewForm" class="view" hidden>
+          <div class="panel form-panel">
+            <div class="panel-head"><h3 id="formTitle">Ajouter un article</h3><button type="button" class="link-btn" data-go="articles">← Retour à la liste</button></div>
+            <form id="articleForm" novalidate>
+              <div class="form-grid">
+                <label class="field full"><span>Titre de l'article *</span><input type="text" id="fieldTitle" required maxlength="180" placeholder="Ex. Résine Epoxy 3D"></label>
+                <label class="field full"><span>Description courte</span><textarea id="fieldShort" rows="2" maxlength="500" placeholder="Résumé affiché sur le site"></textarea></label>
+                <label class="field full"><span>Contenu complet</span><textarea id="fieldContent" rows="9" maxlength="30000" placeholder="Description détaillée affichée sur la fiche produit"></textarea></label>
+
+                <div class="field full">
+                  <span>Image principale *</span>
+                  <div class="image-picker">
+                    <div class="image-preview" id="imagePreview"><span>Aucune image</span></div>
+                    <div class="image-controls">
+                      <label class="btn btn-outline upload-btn">
+                        Importer une image
+                        <input type="file" id="imageFile" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+                      </label>
+                      <span class="upload-hint">PNG, JPG, WEBP ou GIF · max 5 Mo</span>
+                      <label class="field compact"><span>Ou chemin d'une image existante</span><input type="text" id="fieldImage" placeholder="images/products/aswek/…"></label>
+                    </div>
+                  </div>
+                </div>
+
+                <label class="field"><span>Catégorie</span><select id="fieldCategory"></select></label>
+                <label class="field"><span>Date de publication</span><input type="date" id="fieldDate"></label>
+                <label class="field"><span>Statut</span><select id="fieldStatus"><option value="published">Publié</option><option value="draft">Brouillon</option></select></label>
+                <label class="field"><span>Prix (TND, facultatif)</span><input type="number" id="fieldPrice" min="0" step="0.01" placeholder="0 = prix sur demande"></label>
+              </div>
+              <div id="formError" class="form-error" role="alert" hidden></div>
+              <div class="form-actions">
+                <button type="submit" id="saveBtn" class="btn btn-primary">Enregistrer l'article</button>
+                <button type="button" class="btn btn-ghost" data-go="articles">Annuler</button>
+              </div>
+            </form>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Confirmation de suppression -->
+  <div id="confirmModal" class="modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+      <h3 id="confirmTitle">Supprimer cet article ?</h3>
+      <p id="confirmText">Cette action est définitive et retirera l'article du site public.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="confirmCancel">Annuler</button>
+        <button type="button" class="btn btn-danger" id="confirmDelete">Supprimer</button>
+      </div>
+    </div>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="/admin/assets/admin.js"></script>
+</body>
+</html>

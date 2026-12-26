@@ -27,6 +27,11 @@
           });
         }
         SHORT = map;
+        if (typeof window !== 'undefined' && window.ASWEK_ADMIN_SHORTS) {
+          const adminShorts = window.ASWEK_ADMIN_SHORTS;
+          Object.keys(SHORT).forEach(k => { if (!(k in adminShorts)) delete SHORT[k]; });
+          Object.assign(SHORT, adminShorts);
+        }
         queue.forEach(fn => fn(SHORT)); queue.length = 0;
         return SHORT;
       })
