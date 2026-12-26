@@ -21,6 +21,9 @@
   async function api(path, opts) {
     const o = Object.assign({ credentials: 'same-origin', headers: { 'X-Admin-Request': '1' } }, opts || {});
     const res = await fetch('/api/admin' + path, o);
+    if (res.status === 404 && path === '/session') {
+      throw new Error('Hébergement statique détecté : l’administration nécessite le serveur Node (node server.js) avec stockage persistant.');
+    }
     if (res.status === 401 && path !== '/login') {
       showLogin();
       throw new Error('Session expirée, veuillez vous reconnecter.');
@@ -310,7 +313,10 @@
         await loadData();
         navigateFromPath(true);
       } else showLogin();
-    } catch (e) { showLogin(); }
+    } catch (e) {
+      showLogin();
+      showError('loginError', e.message);
+    }
   }
   boot();
 })();
