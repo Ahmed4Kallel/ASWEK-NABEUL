@@ -22,7 +22,7 @@
     const o = Object.assign({ credentials: 'same-origin', headers: { 'X-Admin-Request': '1' } }, opts || {});
     const res = await fetch('/api/admin' + path, o);
     if (res.status === 404 && path === '/session') {
-      throw new Error('Hébergement statique détecté : l’administration nécessite le serveur Node (node server.js) avec stockage persistant.');
+      throw new Error('API administration introuvable : déployez le backend (node server.js ou fonctions Vercel avec GITHUB_TOKEN).');
     }
     if (res.status === 401 && path !== '/login') {
       showLogin();

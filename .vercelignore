@@ -1,0 +1,12 @@
+.git
+.gitignore
+README.md
+VERCEL.md
+server.js
+tools
+scripts
+aswekkk.mp4
+data/articles.json
+data/admin
+data/search-log.jsonl
+data/admin/backups

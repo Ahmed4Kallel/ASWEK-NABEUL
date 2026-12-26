@@ -1,0 +1,9 @@
+{
+  "rewrites": [
+    { "source": "/admin/dashboard", "destination": "/api/admin-page" },
+    { "source": "/admin/articles", "destination": "/api/admin-page" },
+    { "source": "/admin/articles/new", "destination": "/api/admin-page" },
+    { "source": "/admin/articles/:id/edit", "destination": "/api/admin-page" },
+    { "source": "/images/uploads/(.*)", "destination": "/api/catalog/image?path=images/uploads/$1" }
+  ]
+}

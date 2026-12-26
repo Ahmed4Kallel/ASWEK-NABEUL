@@ -9,7 +9,7 @@ let productContentReady = false;
 /* Chargement du contenu IA (aucun appel réseau externe : fichier local) */
 /* ------------------------------------------------------------------ */
 function loadProductContent() {
-  return fetch('data/product-content.json', { cache: 'force-cache' })
+  return fetch('/api/catalog/product-content.json', { cache: 'no-cache' })
     .then(r => (r.ok ? r.json() : null))
     .catch(() => null)
     .then(json => {

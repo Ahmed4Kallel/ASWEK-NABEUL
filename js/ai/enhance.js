@@ -8,7 +8,7 @@
     if (SHORT) return Promise.resolve(SHORT);
     if (loading) return new Promise(r => queue.push(r));
     loading = true;
-    return fetch('data/ai/short-descriptions.json', { cache: 'force-cache' })
+    return fetch('/api/catalog/short-descriptions.json', { cache: 'no-cache' })
       .then(r => (r.ok ? r.json() : null))
       .then(j => {
         const raw = (j && (j.items || j)) || {};

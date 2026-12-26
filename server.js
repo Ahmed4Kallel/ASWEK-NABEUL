@@ -317,7 +317,7 @@ const server = http.createServer(async (req, res) => {
   }
 
   //Données publiques dérivées de data/articles.json (articles publiés uniquement)
-  if (pathname === '/js/catalog-overlay.js') {
+  if (pathname === '/js/catalog-overlay.js' || pathname === '/api/catalog/overlay.js') {
     const src = store.overlaySource(store.loadArticles().articles);
     res.writeHead(200, {
       'Content-Type': MIME['.js'],
@@ -327,12 +327,24 @@ const server = http.createServer(async (req, res) => {
     res.end(src);
     return;
   }
-  if (pathname === '/data/product-content.json') {
+  if (pathname === '/data/product-content.json' || pathname === '/api/catalog/product-content.json') {
     sendJSON(res, 200, store.mergedProductContent(store.loadArticles().articles), { 'Cache-Control': 'no-cache' });
     return;
   }
-  if (pathname === '/data/ai/short-descriptions.json') {
+  if (pathname === '/data/ai/short-descriptions.json' || pathname === '/api/catalog/short-descriptions.json') {
     sendJSON(res, 200, store.mergedShortDescriptions(store.loadArticles().articles), { 'Cache-Control': 'no-cache' });
+    return;
+  }
+  if (pathname === '/api/catalog/image') {
+    const rel = store.safeImagePath(parsed.query.path || '');
+    if (!rel || !rel.startsWith('images/uploads/')) { res.writeHead(404); res.end('Not found'); return; }
+    const img = safeJoin(ROOT, '/' + rel);
+    if (!img) { res.writeHead(400); res.end('Bad Request'); return; }
+    fs.readFile(img, (e, buf) => {
+      if (e) { res.writeHead(404); res.end('Not found'); return; }
+      res.writeHead(200, { 'Content-Type': MIME[path.extname(img).toLowerCase()] || 'application/octet-stream', 'Cache-Control': 'public, max-age=31536000, immutable', 'X-Content-Type-Options': 'nosniff' });
+      res.end(buf);
+    });
     return;
   }
 

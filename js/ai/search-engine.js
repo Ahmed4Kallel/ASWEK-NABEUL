@@ -204,7 +204,7 @@
       fetchJson('data/ai/smart-search.json'),
       fetchJson('data/ai/search-variants.json'),
       fetchJson('data/ai/seo-alt.json'),
-      fetchJson('data/ai/short-descriptions.json'),
+      fetchJson('/api/catalog/short-descriptions.json'),
       fetchJson('data/ai/search-i18n.json'),
       (typeof window.ASWEKOverrides !== 'undefined' && window.ASWEKOverrides.ready)
         ? window.ASWEKOverrides.ready.then(() => window.ASWEKOverrides.data())
